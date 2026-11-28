@@ -53,9 +53,8 @@ INIDE is organized into three pages:
 
 | Page          | Description                                                                          |
 | ------------- | ------------------------------------------------------------------------------------ |
-| **Functions** | List and execution of commands (save, compile, create file, etc.)                    |
+| **Functions** | Command list and execution of commands (save, compile, create file, etc.) and an integrated console: create folders, navigate, create or delete files with system commands |
 | **Editor**    | Edit the open file                                                                   |
-| **Console**   | Regular console: create folders, navigate, create or delete files with system commands |
 
 ---
 
