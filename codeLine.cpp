@@ -18,14 +18,16 @@ size_t getEnd(){
 bool updateScroll(){
     int rows = getConsoleRows() - 3; 
 
-    if(cursorPos.y < topLine){
+    if((size_t)cursorPos.y < topLine){
         topLine = cursorPos.y;
         return true;
     
-    }else if(cursorPos.y >= topLine + rows){
+    }else if((size_t)cursorPos.y >= topLine + rows){
         topLine = cursorPos.y - rows + 1;
         return true;
     }
         
     return false;
 }
+
+

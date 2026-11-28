@@ -9,6 +9,7 @@
 #include "global.h"
 #include "console.h"
 #include "fileIO.h"
+#include "cursor.h"
 #include "SyntaxHighlighting.h"
 
 ideStatus status = IDEcommands;
@@ -60,15 +61,20 @@ int main(int argc, char* argv[])
                 
                 SetConsoleTitleA("INIDE - functions");
                 
-                SetConsoleCursorPosition(h, { 0, 0});
+                SetConsoleCursorPosition(h, { 0, functionCursorY});
                 
                 drawCommands();
                 update_ideCommands();
+                
+                std::cout << "\0337";
+                std::cout << "\033[" << getConsoleRows()+1 << ";1H";
+                std::cout << "\033[2K\033[7m\033[0m" << "col: " << cursorPos.x << " | rig: " << cursorPos.y << " | " << commands.size();
+                std::cout << "\0338";
+                std::cout << std::flush;
+                
+                
                 break;
-            case ideStatus::IDEconsole:
-                SetConsoleTitleA("INIDE - console");
-                console();
-                break;
+
 
         }
         
@@ -82,11 +88,7 @@ int main(int argc, char* argv[])
         //y = command.size();
         
         
-        std::cout << "\0337";
-        std::cout << "\033[" << getConsoleRows()+1 << ";1H";
-        std::cout << "\033[2K\033[7m\033[0m" << "col: " << cursorPos.x << " | rig: " << cursorPos.y << " | " << commands.size();
-        std::cout << "\0338";
-        std::cout << std::flush;
+        
         
     }
     

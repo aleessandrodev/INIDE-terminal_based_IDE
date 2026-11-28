@@ -10,11 +10,14 @@
 #include "read.h"
 #include "global.h"
 #include "SyntaxHighlighting.h"
+#include "error.h"
 
 
 void writeIDE(){
     
-    system("cls");
+    
+    
+    std::cout << "\033[H";
     
     int maxSize = std::log10(commands.size()+1)+1;
     
@@ -22,18 +25,38 @@ void writeIDE(){
         std::cout << " ";
     }
     
-    std::cout << " "<< fileName << " | Press ESC for functions " << "\n";
+    std::cout << " "<< fileName << " | Press ESC for functions " << "\033[K" << "\n";
     
     for(int i = 0; i < maxSize; i++){
         std::cout << " ";
     }
     
     
-    std::cout << " ┌──────────────────────────────────" << "\n";
+    std::cout << " ┌──────────────────────────────────" << "\033[K"<< "\n";
 
     
-    
     for(size_t i = topLine; i < getEnd(); i++){
+        
+        bool isError = false;
+        
+        for(size_t j = 0; j < lineError.size(); j++){
+        
+            if(std::stoi(lineError[j])-1 == (int)i){
+                isError = true;
+                break;
+            }
+        
+        }
+        
+        std::string line = commands[i];
+        
+        if(isError){
+        
+            line = "\033[41m" + line + "\033[K\033[0m";
+            
+        }else{
+            line = "\033[0m"  + highlightLine(line) + "\033[K\033[0m";
+        }
         
         std::cout << i+1;
     
@@ -42,10 +65,12 @@ void writeIDE(){
         }
         std::cout << " │ ";
         
-        std::cout << highlightLine(commands[i]) << "\n";
+        std::cout << line << "\033[K"<< "\n";
         
     }
     
+    std::cout << "\033[J";
+
     
         
 }
@@ -53,7 +78,9 @@ void writeIDE(){
 
 
 void writeLine(){
-    std::cout << "\033[2K\r";
+
+    std::cout << "\r";
+    
     int maxSize = std::log10(commands.size()+1)+1;
     static int oldSize = 1;
     //int maxSize = std::log10(commands.size())+1;
@@ -63,7 +90,7 @@ void writeLine(){
         writeIDE();
         
         int up = getEnd() - cursorPos.y;
-        std::cout << "\033[" << up << "A\r\033[2K";
+        if(up > 0) std::cout << "\033[" << up << "A\r";
     }
         
     
@@ -77,7 +104,7 @@ void writeLine(){
     
     std::cout << " │ ";
     
-    std::cout << highlightLine(commands[cursorPos.y]);
+    std::cout << highlightLine(commands[cursorPos.y]) << "\033[K";
     
     
     

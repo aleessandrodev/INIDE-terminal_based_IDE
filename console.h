@@ -1,4 +1,4 @@
 #pragma once
 
-void console();
+int consoleCommand(std::string line);
 int getConsoleRows();

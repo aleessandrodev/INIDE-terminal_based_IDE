@@ -6,18 +6,10 @@
 #include "read.h"
 #include "global.h"
 
-void console(){
+int consoleCommand(std::string line){
     
-    std::string c;
-    std::getline(std::cin, c);
     
-    if(c == "exit"){
-        status = ideStatus::IDEcommands;
-        system("cls");
-        return;
-    }
-    
-    system(c.c_str());
+    return system(("(" + line + ")" + " 2>nul").c_str());;
     
 }
 

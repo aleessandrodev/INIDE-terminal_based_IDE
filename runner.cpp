@@ -5,6 +5,8 @@
 #include <iostream>
 #include "codeLine.h"
 #include "language.h"
+#include <cstdio>
+#include "error.h"
 
 void compile(std::string nameFile, std::string o){
     
@@ -33,10 +35,14 @@ void compile(std::string nameFile, std::string o){
         }
     }
     
+    
     std::string oCommand = "g++ " + nameFile + " -o " + o;
     
     outputName = o;
     
+
+    setOutput(oCommand + " 2>&1", "r");
+    checkError();
     system(oCommand.c_str());
 }
 
@@ -54,7 +60,9 @@ void run(std::string o){
         oCommand = removeExtension(o);
     }
     
-    
+
+    setOutput(oCommand + " 2>&1", "r");
+    checkError();
     system(oCommand.c_str());
 }
 

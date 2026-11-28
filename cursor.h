@@ -1,13 +1,16 @@
 #pragma once
 #include <windows.h>
 
+
+
 struct Vector2{
     int x;
     int y;
 };
 
-
+extern int functionCursorY;
 extern Vector2 cursorPos;
+
 
 COORD getCursorPosition();
 
