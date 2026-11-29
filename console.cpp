@@ -2,7 +2,6 @@
 #include <string>
 #include <iostream>
 #include <cstdlib>
-#include <windows.h>
 #include "read.h"
 #include "global.h"
 
