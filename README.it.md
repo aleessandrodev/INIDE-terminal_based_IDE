@@ -3,7 +3,7 @@
 # INIDE
 
 ![Language](https://img.shields.io/badge/language-C%2B%2B-00599C?logo=c%2B%2B&logoColor=white)
-![Version](https://img.shields.io/badge/version-v0.0.7b-blue)
+![Version](https://img.shields.io/badge/version-v0.0.7c-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Linux-0078D6?logo=linux&logoColor=white)
 ![Status](https://img.shields.io/badge/status-in%20sviluppo-orange)
@@ -37,15 +37,15 @@
 
 **INIDE** è un IDE a riga di comando scritto in **C++**. Funziona interamente nel terminale, ha un editor ispirato a **VIM** e permette di scrivere, compilare ed eseguire codice senza uscire dal programma.
 
-> ⚠️ Il progetto è in sviluppo attivo (`v0.0.7b`): alcune funzionalità possono cambiare.
+> ⚠️ Il progetto è in sviluppo attivo (`v0.0.7c`): alcune funzionalità possono cambiare.
 
 ---
 
-## ✨ Cosa c'è di nuovo nella v0.0.7b
+## ✨ Cosa c'è di nuovo nella v0.0.7c
 
-  - Nella versione v0.0.7b è stata introdotta la **compatibilità di INIDE con i sistemi che usano Linux!**.
-  - Rimosse tutte le dipendenze di Windows dai file `cpp` come `windows.h` e `conio.h`, per permettere all'editor di funzionare ora vengono usati `conioCrossPlatform.cpp/.h` e `platform.cpp/.h`, che integrano le funzioni di `platformInit()`, `clearScreen()`, `setTitle`, `moveCursor()`, `getConsoleRows()`, `getCursorPosition()` e `_getch()` funzionanti per entrambi i sistemi operativi.
-  - Attenzione: alcune funzionalità su Linux potrebbero dare **errore**! Nelle versioni succesive molti di questi problemi verranno risolti!
+  - Risolto un errore che non permetteva l'esecuzione di un programma con `r`, `acr` `ar` su dispositivi che usano Linux.
+  - Risolto un errore che mostrava un messaggio di errore in console insensato: `) non atteso.`
+  - Quando si aprirà un **file inesistente** il file verrà creato automaticamente e si visualizzerà un messaggio di avviso.
 
 ---
 
