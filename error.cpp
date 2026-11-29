@@ -68,9 +68,7 @@ void checkError(){
     
     if(e == "cpp"){
         cppError(output);
-        for(int i = 0; i < lineError.size(); i++){
-            print_debug(lineError[i]);
-        }
+
     }else if(e == "py"){
         //pyError();
     }else if(e == "java"){

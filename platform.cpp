@@ -19,6 +19,8 @@
 
 
 
+
+
 void platformInit(){
 #ifdef _WIN32
     SetConsoleOutputCP(CP_UTF8);

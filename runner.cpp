@@ -7,6 +7,7 @@
 #include "language.h"
 #include <cstdio>
 #include "error.h"
+#include "platform.h"
 
 void compile(std::string nameFile, std::string o){
     
@@ -63,7 +64,9 @@ void run(std::string o){
 
     setOutput(oCommand + " 2>&1", "r");
     checkError();
-    system(oCommand.c_str());
+
+    if(onPlatformLinux) system(("./" + oCommand).c_str());
+    else system(oCommand.c_str());
 }
 
 

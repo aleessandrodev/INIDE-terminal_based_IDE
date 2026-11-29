@@ -7,7 +7,7 @@
 
 int consoleCommand(std::string line){
     
-    
-    return system(("(" + line + ")" + " 2>nul").c_str());;
-    
+    if(!line.empty()) return system(("(" + line + ")" + " 2>nul").c_str());
+    else return -1;
+
 }

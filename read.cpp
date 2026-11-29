@@ -301,7 +301,7 @@ void update_ideCommands(){
             
             if(consoleCommand(command)){
                 std::cout << "\033[31m\nUnknown command.\033[0m\n";
-                std::cout << "Type ':hlp' for help.";
+                std::cout << "Type 'hlp' for help.";
             }
 
         }

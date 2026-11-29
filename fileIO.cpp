@@ -35,8 +35,11 @@ void openFile(std::string nameFile){
     std::ifstream file(nameFile);
     
     if(!file.is_open()){
-        std::cout << "\n\033[31mError opening file\033[0m\n";
-        return;
+        std::cout << "\n\033[33mFile not found, it has been created\033[0m\n";
+        std::ofstream newfile(nameFile);
+        std::ifstream file(nameFile);
+
+
     }
     
     fileName = nameFile;
@@ -55,3 +58,5 @@ void openFile(std::string nameFile){
     if(commands.empty()) commands.push_back("");
     
 }
+
+
