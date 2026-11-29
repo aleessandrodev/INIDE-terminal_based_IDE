@@ -42,12 +42,12 @@
 
 ✨ Cosa c'è di nuovo nella v0.0.7a
 
--Risolto errore che causava uno sfarfallio del testo.
--Aggiunta sottolineatora degli errori direttamente nell'editor, attualmente questa funzione funziona solo con codici C++, i parser per gli errori di altri linguaggi non sono ancora presenti
--Unificate le pagine `Funzioni` e `Console`, ora se si eseguirà un comando console nella pagina funzioni il comando verrà riconosciuto e eseguito nel CMD.
--Aggiunto `el` per visualizzare il livello di errore di un programma.
--Rimossi i `:` per i comandi interni di INIDE.
-
+- Risolto errore che causava uno sfarfallio del testo.
+- Aggiunta sottolineatora degli errori direttamente nell'editor, attualmente questa funzione funziona solo con codici C++, i parser per gli errori di altri linguaggi non sono ancora presenti
+- Unificate le pagine `Funzioni` e `Console`, ora se si eseguirà un comando console nella pagina funzioni il comando verrà riconosciuto e eseguito nel CMD.
+- Aggiunto `el` per visualizzare il livello di errore di un programma.
+- Rimossi i `:` per i comandi interni di INIDE.
+  
 ---
 
 ## 📑 Le due pagine
