@@ -3,12 +3,13 @@
 # INIDE
 
 [![Language](https://img.shields.io/badge/language-C%2B%2B-00599C?logo=c%2B%2B&logoColor=white)](#)
-[![Version](https://img.shields.io/badge/version-v0.0.6a-blue)](#)
+[![Version](https://img.shields.io/badge/version-v0.0.7b-blue)](#)
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)](#)
+[![Platform](https://img.shields.io/badge/platform-Linux-0078D6?logo=linux&logoColor=white)](#)
 [![Status](https://img.shields.io/badge/status-in%20development-orange)](#)
 [![License](https://img.shields.io/badge/license-MIT-green)](#)
 
-🇬🇧 English · 🇮🇹 [Italiano](https://github.com/aleessandrodev/INIDE-terminal_based_IDE/blob/v0.0.6a/README.it.md)
+🇬🇧 English · 🇮🇹 [Italiano](https://github.com/aleessandrodev/INIDE-terminal_based_IDE/blob/v0.0.7b/README.it.md)
 </div>
 <img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/aaf73183-f740-4e63-af15-edbdedd55363" />
 
@@ -17,8 +18,8 @@
 ## 📖 Table of Contents
 
 - [Description](#-description)
-- [What's new in v0.0.6a](#-whats-new-in-v006a)
-- [The three pages](#-the-three-pages)
+- [What's new in v0.0.7b](#-whats-new-in-v006a)
+- [The two pages](#-the-two-pages)
 - [Commands](#-commands)
 - [Supported languages](#-supported-languages)
 - [Project structure](#-project-structure)
@@ -35,25 +36,25 @@
 
 **INIDE** is a command-line IDE written in **C++**. It runs entirely in the terminal, has a **VIM**-inspired editor, and lets you write, compile and run code without leaving the program.
 
-> ⚠️ The project is under active development (`v0.0.6a`): some features may change.
+> ⚠️ The project is under active development (`v0.0.7b`): some features may change.
 
 ---
 
-## ✨ What's new in v0.0.6a
+## ✨ What's new in v0.0.7b
 
-- Fixed a bug where `:r` could not run executable files such as `.exe` or `.py`, etc.
-- Added backspace at the start of a line
-- Fixed a bug that prevented writing code beyond the number of lines in the terminal
+  - Version v0.0.7b introduces **INIDE compatibility with Linux-based systems!**
+  - Removed all Windows dependencies from the `cpp` files, such as `windows.h` and `conio.h`. To let the editor work on both systems, it now uses `conioCrossPlatform.cpp/.h` and `platform.cpp/.h`, which provide `platformInit()`, `clearScreen()`, `setTitle()`, `moveCursor()`, `getConsoleRows()`, `getCursorPosition()` and `_getch()`, all working on both operating systems.
+  - Warning: some features on Linux may cause **errors**! Many of these issues will be fixed in future versions!
 
 ---
 
-## 📑 The three pages
+## 📑 The two pages
 
-INIDE is organized into three pages:
+INIDE is organized into two pages:
 
 | Page          | Description                                                                          |
 | ------------- | ------------------------------------------------------------------------------------ |
-| **Functions** | Command list and execution of commands (save, compile, create file, etc.) and an integrated console: create folders, navigate, create or delete files with system commands |
+| **Functions** | List and execution of commands (save, compile, create file, etc.)                    |
 | **Editor**    | Edit the open file                                                                   |
 
 ---
@@ -64,20 +65,21 @@ Commands are typed from the **Functions** page.
 
 | Command | Action                                      |
 | ------- | ------------------------------------------- |
-| `:q`    | Quit the program                            |
-| `:s`    | Save the file                               |
-| `:b`    | Go back                                     |
-| `:c`    | Compile (C++ only)                          |
-| `:r`    | Run the file                                |
-| `:cr`   | Compile and run (C++ only)                  |
-| `:ac`   | Auto compile (C++ only)                     |
-| `:acr`  | Auto compile and run (C++ only)             |
-| `:sfe`  | Search for a file by extension              |
-| `:sfn`  | Search for a file by name                   |
-| `:cf`   | Create a file                               |
-| `:of`   | Open a file                                 |
+| `q`    | Quit the program                            |
+| `s`    | Save the file                               |
+| `b`    | Go back                                     |
+| `c`    | Compile (C++ only)                          |
+| `r`    | Run the file                                |
+| `cr`   | Compile and run (C++ only)                  |
+| `ac`   | Auto compile (C++ only)                     |
+| `acr`  | Auto compile and run (C++ only)             |
+| `sfe`  | Search for a file by extension              |
+| `sfn`  | Search for a file by name                   |
+| `el`   | Error level                                 |
+| `cf`   | Create a file                               |
+| `of`   | Open a file                                 |
 
-> 💡 `:c` and `:cr` only work for **C++**. `:r` works for every language that can be opened with a double click (e.g. `py`, `html`).
+> 💡 `c` and `cr` only work for **C++**. `r` works for every language that can be opened with a double click (e.g. `py`, `html`).
 
 ---
 
@@ -111,6 +113,8 @@ INIDE/
 ├── language.h/.cpp   # Language recognition
 ├── runner.h/.cpp     # Compilation and execution
 ├── fileIO.h/.cpp     # File input/output
+├── platform.h/.cpp     # Terminal compatibility layer
+├── conioCrossPlatform.h/.cpp     # Portable `_getch` for Windows/Linux
 └── SyntaxHighlighting.h
 ```
 
@@ -118,7 +122,7 @@ INIDE/
 
 ## 📋 Requirements
 
-- **Windows**
+- **Windows or Linux**
 - **g++ (MinGW)** to compile the sources
 - To use `:c` / `:cr`, a C++ compiler reachable from the terminal is required
 
@@ -141,9 +145,9 @@ g++ *.cpp -o INIDE.exe
 - [x] Built-in console
 - [x] Syntax highlighting
 - [ ] Undo / Redo
-- [ ] Copy / Paste
+- [x] Copy / Paste
 - [ ] Multiple cursors
-- [ ] Linux and macOS support
+- [x] Linux and macOS support
 
 ---
 
