@@ -3,8 +3,9 @@
 # INIDE
 
 ![Language](https://img.shields.io/badge/language-C%2B%2B-00599C?logo=c%2B%2B&logoColor=white)
-![Version](https://img.shields.io/badge/version-v0.0.6a-blue)
+![Version](https://img.shields.io/badge/version-v0.0.7b-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Linux-0078D6?logo=linux&logoColor=white)
 ![Status](https://img.shields.io/badge/status-in%20sviluppo-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -19,7 +20,7 @@
 
 - [Descrizione](#-descrizione)
 - [Correzioni](#-correzioni-nella-v0004b)
-- [Le tre pagine](#-le-tre-pagine)
+- [Le due pagine](#-le-tre-pagine)
 - [Comandi](#-comandi)
 - [Linguaggi supportati](#-linguaggi-supportati)
 - [Struttura del progetto](#-struttura-del-progetto)
@@ -36,27 +37,26 @@
 
 **INIDE** è un IDE a riga di comando scritto in **C++**. Funziona interamente nel terminale, ha un editor ispirato a **VIM** e permette di scrivere, compilare ed eseguire codice senza uscire dal programma.
 
-> ⚠️ Il progetto è in sviluppo attivo (`v0.0.6a`): alcune funzionalità possono cambiare.
+> ⚠️ Il progetto è in sviluppo attivo (`v0.0.7b`): alcune funzionalità possono cambiare.
 
 ---
 
-## ✨ Cosa c'è di nuovo nella v0.0.6a
+## ✨ Cosa c'è di nuovo nella v0.0.7b
 
-  - Risolto errore riguardante `:r` che non permetteva di eseguire file eseguibili come `.exe` o `.py`...ecc
-  - Aggiunto il backspace a inizio riga
-  - Risolto errore che non permetteva la scrittura di codice oltre il numero di righe del terminale
+  - Nella versione v0.0.7b è stata introdotta la **compatibilità di INIDE con i sistemi che usano Linux!**.
+  - Rimosse tutte le dipendenze di Windows dai file `cpp` come `windows.h` e `conio.h`, per permettere all'editor di funzionare ora vengono usati `conioCrossPlatform.cpp/.h` e `platform.cpp/.h`, che integrano le funzioni di `platformInit()`, `clearScreen()`, `setTitle`, `moveCursor()`, `getConsoleRows()`, `getCursorPosition()` e `_getch()` funzionanti per entrambi i sistemi operativi.
+  - Attenzione: alcune funzionalità su Linux potrebbero dare **errore**! Nelle versioni succesive molti di questi problemi verranno risolti!
 
 ---
 
-## 📑 Le tre pagine
+## 📑 Le due pagine
 
-INIDE è organizzato in tre pagine:
+INIDE è organizzato in due pagine:
 
 | Pagina | Descrizione |
 | ------ | ----------- |
-| **Funzioni** | Elenco ed esecuzione dei comandi (salvataggio, compilazione, creazione file, ecc.) |
+| **Funzioni** | Elenco ed esecuzione dei comandi (salvataggio, compilazione, creazione file, ecc.) con console integrata: crea cartelle, spostati, crea o elimina file con i comandi di sistema  |
 | **Editor** | Modifica del file aperto |
-| **Console** | Console normale: crea cartelle, spostati, crea o elimina file con i comandi di sistema |
 
 
 ---
@@ -67,21 +67,22 @@ I comandi si digitano dalla pagina **Funzioni**.
 
 | Comando | Azione |
 | ------- | ------ |
-| `:q`   | Esci dal programma |
-| `:s`   | Salva il file |
-| `:b`   | Torna indietro |
-| `:c`   | Compila (solo C++) |
-| `:r`   | Esegui il file |
-| `:cr`  | Compila ed esegui (solo C++) |
-| `:ac`  | Compilazione automatica (solo C++) |
-| `:acr` | Compilazione automatica ed esecuzione (solo C++) |
-| `:sfe` | Cerca un file dall'estensione |
-| `:sfn` | Cerca un file dal nome |
-| `:cf`  | Crea un file |
-| `:of`  | Apri un file |
+| `q`   | Esci dal programma |
+| `s`   | Salva il file |
+| `b`   | Torna indietro |
+| `c`   | Compila (solo C++) |
+| `r`   | Esegui il file |
+| `cr`  | Compila ed esegui (solo C++) |
+| `ac`  | Compilazione automatica (solo C++) |
+| `acr` | Compilazione automatica ed esecuzione (solo C++) |
+| `sfe` | Cerca un file dall'estensione |
+| `sfn` | Cerca un file dal nome |
+| `el`  | Livello di errore |
+| `cf`  | Crea un file |
+| `of`  | Apri un file |
 
 
-> 💡 `:c` e `:cr` funzionano solo per **C++**. `:r` funziona per tutti i linguaggi che si possono aprire con un doppio click (es. `py`, `html`).
+> 💡 `c` e `cr` funzionano solo per **C++**. `r` funziona per tutti i linguaggi che si possono aprire con un doppio click (es. `py`, `html`).
 
 ---
 
@@ -115,6 +116,8 @@ INIDE/
 ├── language.h/.cpp   # Riconoscimento dei linguaggi
 ├── runner.h/.cpp     # Compilazione ed esecuzione
 ├── fileIO.h/.cpp     # Input/Output dei file
+├── platform.h/.cpp     # Layer di compatibilità terminale
+├── conioCrossPlatform.h/.cpp     # _getch portabile Windows/Linux
 └── SyntaxHighlighting.h
 ```
 
@@ -122,7 +125,7 @@ INIDE/
 
 ## 📋 Requisiti
 
-- **Windows**
+- **Windows** or **Linux**
 - **g++ (MinGW)** per compilare i sorgenti
 - Per usare `:c` / `:cr` serve un compilatore C++ raggiungibile dal terminale
 
@@ -146,9 +149,9 @@ g++ *.cpp -o INIDE.exe
 - [x] Console integrata
 - [x] Syntax highlighting
 - [ ] Undo / Redo
-- [ ] Copia / Incolla
+- [x] Copia / Incolla
 - [ ] Cursore multiplo
-- [ ] Supporto Linux e macOS
+- [x] Supporto Linux e macOS
 
 ---
 
