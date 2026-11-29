@@ -3,13 +3,13 @@
 # INIDE
 
 [![Language](https://img.shields.io/badge/language-C%2B%2B-00599C?logo=c%2B%2B&logoColor=white)](#)
-[![Version](https://img.shields.io/badge/version-v0.0.7b-blue)](#)
+[![Version](https://img.shields.io/badge/version-v0.0.7c-blue)](#)
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)](#)
 [![Platform](https://img.shields.io/badge/platform-Linux-0078D6?logo=linux&logoColor=white)](#)
 [![Status](https://img.shields.io/badge/status-in%20development-orange)](#)
 [![License](https://img.shields.io/badge/license-MIT-green)](#)
 
-🇬🇧 English · 🇮🇹 [Italiano](https://github.com/aleessandrodev/INIDE-terminal_based_IDE/blob/v0.0.7b/README.it.md)
+🇬🇧 English · 🇮🇹 [Italiano](https://github.com/aleessandrodev/INIDE-terminal_based_IDE/blob/v0.0.7c/README.it.md)
 </div>
 <img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/aaf73183-f740-4e63-af15-edbdedd55363" />
 
@@ -18,7 +18,7 @@
 ## 📖 Table of Contents
 
 - [Description](#-description)
-- [What's new in v0.0.7b](#-whats-new-in-v006a)
+- [What's new in v0.0.7c](#-whats-new-in-v006a)
 - [The two pages](#-the-two-pages)
 - [Commands](#-commands)
 - [Supported languages](#-supported-languages)
@@ -36,17 +36,15 @@
 
 **INIDE** is a command-line IDE written in **C++**. It runs entirely in the terminal, has a **VIM**-inspired editor, and lets you write, compile and run code without leaving the program.
 
-> ⚠️ The project is under active development (`v0.0.7b`): some features may change.
+> ⚠️ The project is under active development (`v0.0.7c`): some features may change.
 
 ---
 
-## ✨ What's new in v0.0.7b
+## ✨ What's new in v0.0.7c
 
-  - Version v0.0.7b introduces **INIDE compatibility with Linux-based systems!**
-  - Removed all Windows dependencies from the `cpp` files, such as `windows.h` and `conio.h`. To let the editor work on both systems, it now uses `conioCrossPlatform.cpp/.h` and `platform.cpp/.h`, which provide `platformInit()`, `clearScreen()`, `setTitle()`, `moveCursor()`, `getConsoleRows()`, `getCursorPosition()` and `_getch()`, all working on both operating systems.
-  - Warning: some features on Linux may cause **errors**! Many of these issues will be fixed in future versions!
-
----
+- Fixed a bug that prevented running a program with `r`, `acr`, or `ar` on devices running Linux.
+- Fixed a bug that displayed a nonsensical console error message: `Unexpected ')'.`
+- Opening a **non-existent file** will now create the file automatically and display a warning message.
 
 ## 📑 The two pages
 
