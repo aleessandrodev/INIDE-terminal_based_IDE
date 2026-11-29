@@ -131,9 +131,9 @@ INIDE/
 ## 🚀 Build
 
 ```
-git clone https://github.com/aleessandrodev/INIDE.git
-cd INIDE
-g++ *.cpp -o INIDE.exe
+git clone -b v0.0.7b https://github.com/aleessandrodev/INIDE-terminal_based_IDE.git
+cd INIDE-terminal_based_IDE
+g++ *.cpp -o inide.exe
 ```
 
 ---
