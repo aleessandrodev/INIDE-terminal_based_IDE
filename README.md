@@ -3,12 +3,12 @@
 # INIDE
 
 [![Language](https://img.shields.io/badge/language-C%2B%2B-00599C?logo=c%2B%2B&logoColor=white)](#)
-[![Version](https://img.shields.io/badge/version-v0.0.6a-blue)](#)
+[![Version](https://img.shields.io/badge/version-v0.0.7a-blue)](#)
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)](#)
 [![Status](https://img.shields.io/badge/status-in%20development-orange)](#)
 [![License](https://img.shields.io/badge/license-MIT-green)](#)
 
-🇬🇧 English · 🇮🇹 [Italiano](https://github.com/aleessandrodev/INIDE-terminal_based_IDE/blob/v0.0.6a/README.it.md)
+🇬🇧 English · 🇮🇹 [Italiano](README.it.md)
 </div>
 <img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/aaf73183-f740-4e63-af15-edbdedd55363" />
 
@@ -17,8 +17,8 @@
 ## 📖 Table of Contents
 
 - [Description](#-description)
-- [What's new in v0.0.6a](#-whats-new-in-v006a)
-- [The three pages](#-the-three-pages)
+- [What's new in v0.0.7a](#-whats-new-in-v007a)
+- [The two pages](#-the-two-pages)
 - [Commands](#-commands)
 - [Supported languages](#-supported-languages)
 - [Project structure](#-project-structure)
@@ -35,21 +35,23 @@
 
 **INIDE** is a command-line IDE written in **C++**. It runs entirely in the terminal, has a **VIM**-inspired editor, and lets you write, compile and run code without leaving the program.
 
-> ⚠️ The project is under active development (`v0.0.6a`): some features may change.
+> ⚠️ The project is under active development (`v0.0.7a`): some features may change.
 
 ---
 
-## ✨ What's new in v0.0.6a
+## ✨ What's new in v0.0.7a
 
-- Fixed a bug where `:r` could not run executable files such as `.exe` or `.py`, etc.
-- Added backspace at the start of a line
-- Fixed a bug that prevented writing code beyond the number of lines in the terminal
+- Fixed a bug that caused the text to flicker.
+- Added error underlining directly in the editor. For now it only works with C++ code; error parsers for other languages are not available yet.
+- Merged the `Functions` and `Console` pages: if you type a console command on the Functions page, it is now recognized and executed in the CMD.
+- Added `el` to show a program's error level.
+- Removed the `:` prefix from INIDE's internal commands.
 
 ---
 
-## 📑 The three pages
+## 📑 The two pages
 
-INIDE is organized into three pages:
+INIDE is organized into two pages:
 
 | Page          | Description                                                                          |
 | ------------- | ------------------------------------------------------------------------------------ |
@@ -64,20 +66,21 @@ Commands are typed from the **Functions** page.
 
 | Command | Action                                      |
 | ------- | ------------------------------------------- |
-| `:q`    | Quit the program                            |
-| `:s`    | Save the file                               |
-| `:b`    | Go back                                     |
-| `:c`    | Compile (C++ only)                          |
-| `:r`    | Run the file                                |
-| `:cr`   | Compile and run (C++ only)                  |
-| `:ac`   | Auto compile (C++ only)                     |
-| `:acr`  | Auto compile and run (C++ only)             |
-| `:sfe`  | Search for a file by extension              |
-| `:sfn`  | Search for a file by name                   |
-| `:cf`   | Create a file                               |
-| `:of`   | Open a file                                 |
+| `q`     | Quit the program                            |
+| `s`     | Save the file                               |
+| `b`     | Go back                                     |
+| `c`     | Compile (C++ only)                          |
+| `r`     | Run the file                                |
+| `cr`    | Compile and run (C++ only)                  |
+| `ac`    | Auto compile (C++ only)                     |
+| `acr`   | Auto compile and run (C++ only)             |
+| `sfe`   | Search for a file by extension              |
+| `sfn`   | Search for a file by name                   |
+| `el`    | Show the error level                        |
+| `cf`    | Create a file                               |
+| `of`    | Open a file                                 |
 
-> 💡 `:c` and `:cr` only work for **C++**. `:r` works for every language that can be opened with a double click (e.g. `py`, `html`).
+> 💡 `c` and `cr` only work for **C++**. `r` works for every language that can be opened with a double click (e.g. `py`, `html`).
 
 ---
 
@@ -120,7 +123,7 @@ INIDE/
 
 - **Windows**
 - **g++ (MinGW)** to compile the sources
-- To use `:c` / `:cr`, a C++ compiler reachable from the terminal is required
+- To use `c` / `cr`, a C++ compiler reachable from the terminal is required
 
 ---
 
