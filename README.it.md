@@ -132,9 +132,9 @@ INIDE/
 ## 🚀 Build
 
 ```bash
-git clone https://github.com/aleessandrodev/INIDE.git
-cd INIDE
-g++ *.cpp -o INIDE.exe
+git clone -b v0.0.4a https://github.com/aleessandrodev/INIDE-terminal_based_IDE.git
+cd INIDE-terminal_based_IDE
+g++ *.cpp -o inide.exe
 ```
 
 <!-- TODO: se serve uno standard specifico, aggiungi -std=c++17 (o quello corretto) -->
