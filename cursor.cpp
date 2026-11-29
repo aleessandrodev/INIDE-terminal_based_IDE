@@ -1,20 +1,9 @@
 #include "cursor.h"
-#include <windows.h>
+#include "platform.h"
 
 Vector2 cursorPos;
 
 int functionCursorY;
-
-COORD getCursorPosition() {
-    CONSOLE_SCREEN_BUFFER_INFO csbi;
-    
-    if (GetConsoleScreenBufferInfo(GetStdHandle(STD_OUTPUT_HANDLE), &csbi)) {
-        return csbi.dwCursorPosition;
-    }
-    return { -1, -1 };
-}
-
-
 
 void SetCursor(){
     cursorPos.x = 0;

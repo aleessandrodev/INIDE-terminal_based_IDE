@@ -1,7 +1,6 @@
 #include <iostream>
 #include <vector>
 #include <string>
-#include <windows.h>
 #include "read.h"
 #include "write.h"
 #include "cursor.h"
@@ -11,14 +10,16 @@
 #include "fileIO.h"
 #include "cursor.h"
 #include "SyntaxHighlighting.h"
+#include "platform.h"
 
 ideStatus status = IDEcommands;
 
 int main(int argc, char* argv[])
 {
     
-    SetConsoleOutputCP(CP_UTF8);
-	system("cls");
+    platformInit();
+    clearScreen();
+    
     
     initColors();
     
@@ -33,8 +34,7 @@ int main(int argc, char* argv[])
     
     //std::cout << "\033[?25l";
     
-    HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
-    SetConsoleTitleA("INIDE");
+    setTitle("INIDE");
     while(edit){
         
         
@@ -51,17 +51,17 @@ int main(int argc, char* argv[])
         switch(status){
             case ideStatus::inIDE:
             
-                SetConsoleTitleA(("INIDE - " + fileName).c_str());
+                setTitle(("INIDE - " + fileName).c_str());
             
-                SetConsoleCursorPosition(h, { (SHORT)(cursorPos.x + gutter), (SHORT)(cursorPos.y - topLine + 2) });
+                moveCursor((cursorPos.x + gutter), (cursorPos.y - topLine + 2) );
                 //writeIDE();
                 updateinIDE();
                 break;
             case ideStatus::IDEcommands:
                 
-                SetConsoleTitleA("INIDE - functions");
+                setTitle("INIDE - functions");
                 
-                SetConsoleCursorPosition(h, { 0, functionCursorY});
+                moveCursor( 0, functionCursorY);
                 
                 drawCommands();
                 update_ideCommands();

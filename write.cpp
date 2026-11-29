@@ -1,9 +1,8 @@
 #include <iostream>
 #include <vector>
-#include <conio.h>
+#include "conioCrossPlatform.h"
 #include <string>
 #include <cmath>
-#include <windows.h>
 #include "cursor.h"
 #include "console.h"
 #include "codeLine.h"

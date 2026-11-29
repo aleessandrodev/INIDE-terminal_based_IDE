@@ -1,5 +1,5 @@
 #pragma once
-#include <windows.h>
+
 
 
 
@@ -10,8 +10,5 @@ struct Vector2{
 
 extern int functionCursorY;
 extern Vector2 cursorPos;
-
-
-COORD getCursorPosition();
 
 void SetCursor();

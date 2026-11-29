@@ -1,8 +1,8 @@
 #include <iostream>
 #include <vector>
-#include <conio.h>
+#include "conioCrossPlatform.h"
 #include <string>
-#include <windows.h>
+#include "platform.h"
 #include "read.h"
 #include "cursor.h"
 #include "codeLine.h"
@@ -78,7 +78,7 @@ void updateinIDE(){
             
         }else if(ch == 27){
             status = ideStatus::IDEcommands;
-            system("cls");
+            clearScreen();
             
             
         }else if(ch == 224 || ch == 0){
@@ -308,7 +308,7 @@ void update_ideCommands(){
         
         command = "";
         
-        functionCursorY = getCursorPosition().Y + 1; 
+        functionCursorY = getCursorPosition().y + 1; 
         
     }else if(ch == 27){
         

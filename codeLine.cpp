@@ -3,6 +3,7 @@
 #include <algorithm>
 #include "console.h"
 #include "cursor.h"
+#include "platform.h"
 
 
 std::vector<std::string>commands = {""};
