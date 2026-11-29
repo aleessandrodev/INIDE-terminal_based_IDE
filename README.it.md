@@ -3,8 +3,9 @@
 # INIDE
 
 ![Language](https://img.shields.io/badge/language-C%2B%2B-00599C?logo=c%2B%2B&logoColor=white)
-![Version](https://img.shields.io/badge/version-v0.0.7a-blue)
+![Version](https://img.shields.io/badge/version-v0.0.7b-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Linux-0078D6?logo=linux&logoColor=white)
 ![Status](https://img.shields.io/badge/status-in%20sviluppo-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -36,17 +37,15 @@
 
 **INIDE** è un IDE a riga di comando scritto in **C++**. Funziona interamente nel terminale, ha un editor ispirato a **VIM** e permette di scrivere, compilare ed eseguire codice senza uscire dal programma.
 
-> ⚠️ Il progetto è in sviluppo attivo (`v0.0.7a`): alcune funzionalità possono cambiare.
+> ⚠️ Il progetto è in sviluppo attivo (`v0.0.7b`): alcune funzionalità possono cambiare.
 
 ---
 
-## ✨ Cosa c'è di nuovo nella v0.0.7a
+## ✨ Cosa c'è di nuovo nella v0.0.7b
 
-  - Risolto errore che causava uno sfarfallio del testo.
-  - Aggiunta sottolineatora degli errori direttamente nell'editor, attualmente questa funzione funziona solo con codici C++, i parser per gli errori di altri linguaggi non sono ancora presenti
-  - Unificate le pagine `Funzioni` e `Console`, ora se si eseguirà un comando console nella pagina funzioni il comando verrà riconosciuto e eseguito nel CMD.
-  - Aggiunto `el` per visualizzare il livello di errore di un programma.
-  - Rimossi i `:` per i comandi interni di INIDE. 
+  - Nella versione v0.0.7b è stata introdotta la **compatibilità di INIDE con i sistemi che usano Linux!**.
+  - Rimosse tutte le dipendenze di Windows dai file `cpp` come `windows.h` e `conio.h`, per permettere all'editor di funzionare ora vengono usati `conioCrossPlatform.cpp/.h` e `platform.cpp/.h`, che integrano le funzioni di `platformInit()`, `clearScreen()`, `setTitle`, `moveCursor()`, `getConsoleRows()`, `getCursorPosition()` e `_getch()` funzionanti per entrambi i sistemi operativi.
+  - Attenzione: alcune funzionalità su Linux potrebbero dare **errore**! Nelle versioni succesive molti di questi problemi verranno risolti!
 
 ---
 
@@ -83,7 +82,7 @@ I comandi si digitano dalla pagina **Funzioni**.
 | `of`  | Apri un file |
 
 
-> 💡 `:c` e `:cr` funzionano solo per **C++**. `:r` funziona per tutti i linguaggi che si possono aprire con un doppio click (es. `py`, `html`).
+> 💡 `c` e `cr` funzionano solo per **C++**. `r` funziona per tutti i linguaggi che si possono aprire con un doppio click (es. `py`, `html`).
 
 ---
 
@@ -117,6 +116,8 @@ INIDE/
 ├── language.h/.cpp   # Riconoscimento dei linguaggi
 ├── runner.h/.cpp     # Compilazione ed esecuzione
 ├── fileIO.h/.cpp     # Input/Output dei file
+├── platform.h/.cpp     # Layer di compatibilità terminale
+├── conioCrossPlatform.h/.cpp     # _getch portabile Windows/Linux
 └── SyntaxHighlighting.h
 ```
 
@@ -124,7 +125,7 @@ INIDE/
 
 ## 📋 Requisiti
 
-- **Windows**
+- **Windows** or **Linux**
 - **g++ (MinGW)** per compilare i sorgenti
 - Per usare `:c` / `:cr` serve un compilatore C++ raggiungibile dal terminale
 
@@ -150,7 +151,7 @@ g++ *.cpp -o INIDE.exe
 - [ ] Undo / Redo
 - [x] Copia / Incolla
 - [ ] Cursore multiplo
-- [ ] Supporto Linux e macOS
+- [x] Supporto Linux e macOS
 
 ---
 
