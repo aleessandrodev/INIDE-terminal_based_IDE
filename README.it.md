@@ -19,9 +19,9 @@
 ## 📖 Indice
 
 - [Descrizione](#-descrizione)
-- [Correzioni](#-correzioni-nella-v0008b)
+- [Correzioni](#-cosa-cè-di-nuovo-nella-v008a)
 - [Errori conosciuti](#-errori-conosciuti)
-- [Le due pagine](#-le-tre-pagine)
+- [Le due pagine](#-le-due-paginee)
 - [Comandi](#-comandi)
 - [Linguaggi supportati](#-linguaggi-supportati)
 - [Struttura del progetto](#-struttura-del-progetto)
