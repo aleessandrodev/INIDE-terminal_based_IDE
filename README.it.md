@@ -3,7 +3,7 @@
 # INIDE
 
 ![Language](https://img.shields.io/badge/language-C%2B%2B-00599C?logo=c%2B%2B&logoColor=white)
-![Version](https://img.shields.io/badge/version-v0.0.7c-blue)
+![Version](https://img.shields.io/badge/version-v0.0.8a-blue)
 ![Platform](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Linux-0078D6?logo=linux&logoColor=white)
 ![Status](https://img.shields.io/badge/status-in%20sviluppo-orange)
@@ -19,7 +19,8 @@
 ## 📖 Indice
 
 - [Descrizione](#-descrizione)
-- [Correzioni](#-correzioni-nella-v0004b)
+- [Correzioni](#-correzioni-nella-v0008b)
+- [Errori conosciuti](#-errori-conosciuti)
 - [Le due pagine](#-le-tre-pagine)
 - [Comandi](#-comandi)
 - [Linguaggi supportati](#-linguaggi-supportati)
@@ -37,15 +38,23 @@
 
 **INIDE** è un IDE a riga di comando scritto in **C++**. Funziona interamente nel terminale, ha un editor ispirato a **VIM** e permette di scrivere, compilare ed eseguire codice senza uscire dal programma.
 
-> ⚠️ Il progetto è in sviluppo attivo (`v0.0.7c`): alcune funzionalità possono cambiare.
+> Il progetto è in sviluppo attivo (`v0.0.8a`): alcune funzionalità possono cambiare.
 
 ---
 
-## ✨ Cosa c'è di nuovo nella v0.0.7c
+## ✨ Cosa c'è di nuovo nella v0.0.8a
 
-  - Risolto un errore che non permetteva l'esecuzione di un programma con `r`, `acr` `ar` su dispositivi che usano Linux.
-  - Risolto un errore che mostrava un messaggio di errore in console insensato: `) non atteso.`
-  - Quando si aprirà un **file inesistente** il file verrà creato automaticamente e si visualizzerà un messaggio di avviso.
+  - Risolto un errore che non permetteva l'esecuzione di un programma `.py` o `.java` su dispositivi che usano Linux.
+  - Risolto errore che non permetteva la visualizzazione delle line degli errori nell'IDE dopo aver effettuato un `acr` o `cr`.
+  - Aggiunta la memorizzazione dei messaggi in input e output inviati in console per permettere la visualizzazione dei precedenti comandi inviati e output ricevuti nella pagina **funzioni**
+
+---
+
+## ⚠️ Errori conosciuti
+
+  - Se si scrive sull'ultima riga di un file e se la lunghezza del file che si sta modificando è pari a **9**, **999**, **9999**...ecc, il cursore apparirà in una posizione errata rispetto a quella reale. Il cursore appare un carattere prima di dove dovrebbe essere, ne consegue che si vedrà l'apparizione dei caratteri non dove aspettato. Per risolvere allungare premendo `enter` di una riga il file.
+
+> **TUTTI GLI ERRORI CONOSCIUTI VERRANNO RISOLTI NELLE VERSIONI SUCCESSIVE**
 
 ---
 
@@ -134,7 +143,7 @@ INIDE/
 ## 🚀 Build
 
 ```bash
-git clone -b v0.0.7c https://github.com/aleessandrodev/INIDE-terminal_based_IDE.git
+git clone -b v0.0.8a https://github.com/aleessandrodev/INIDE-terminal_based_IDE.git
 cd INIDE-terminal_based_IDE
 g++ *.cpp -o inide.exe
 ```
