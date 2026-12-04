@@ -20,7 +20,7 @@
 
 - [Descrizione](#-descrizione)
 - [Correzioni](#-cosa-cè-di-nuovo-nella-v008a)
-- [Errori conosciuti](#-errori-conosciuti)
+- [Errori conosciuti](#errori-conosciuti)
 - [Le due pagine](#-le-due-paginee)
 - [Comandi](#-comandi)
 - [Linguaggi supportati](#-linguaggi-supportati)
