@@ -59,9 +59,10 @@ void writeIDE(){
         
         std::cout << i+1;
     
-        for(size_t j = 0; j < maxSize - (std::log10(i+1)+1); j++){
+        for(size_t j = 1; j < maxSize - (std::log10(i+1)); j++){
             std::cout << " ";
         }
+        
         std::cout << " │ ";
         
         std::cout << line << "\033[K"<< "\n";
@@ -79,7 +80,7 @@ void writeIDE(){
 void writeLine(){
 
     std::cout << "\r";
-    
+
     int maxSize = std::log10(commands.size()+1)+1;
     static int oldSize = 1;
     //int maxSize = std::log10(commands.size())+1;
@@ -96,8 +97,9 @@ void writeLine(){
     
     std::cout << cursorPos.y+1;
     
-    for(int j = 0; j < maxSize - (std::log10(cursorPos.y+1)+1); j++){
+    for(int j = 1; j < maxSize - (std::log10(cursorPos.y+1)); j++){
         std::cout << " ";
+        
     }
     
     

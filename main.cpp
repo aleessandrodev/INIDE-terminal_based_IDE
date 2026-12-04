@@ -19,7 +19,7 @@ int main(int argc, char* argv[])
     
     platformInit();
     clearScreen();
-    
+    createConsoleLog();
     
     initColors();
     
@@ -35,6 +35,7 @@ int main(int argc, char* argv[])
     //std::cout << "\033[?25l";
     
     setTitle("INIDE");
+    
     while(edit){
         
         
@@ -48,6 +49,8 @@ int main(int argc, char* argv[])
         //cursorPos.x = getCursorPosition().X;
         //cursorPos.y = getCursorPosition().Y;
         
+        
+        
         switch(status){
             case ideStatus::inIDE:
             
@@ -56,23 +59,26 @@ int main(int argc, char* argv[])
                 moveCursor((cursorPos.x + gutter), (cursorPos.y - topLine + 2) );
                 //writeIDE();
                 updateinIDE();
+                
+                std::cout << "\0337";
+                std::cout << "\033[" << getConsoleRows()+1 << ";1H";
+                std::cout << "\033[2K" << "col: " << cursorPos.x << " | rig: " << cursorPos.y << " | " << commands.size() << "\033[0m";;
+                std::cout << "\0338";
+                std::cout << std::flush;
+                
                 break;
             case ideStatus::IDEcommands:
                 
                 setTitle("INIDE - functions");
                 
-                moveCursor( 0, functionCursorY);
+                std::cout << "\033[" << getConsoleRows()+1 << ";1H\033[2K";
+                
+                
+                moveCursor(0, functionCursorY);
                 
                 drawCommands();
                 update_ideCommands();
-                
-                std::cout << "\0337";
-                std::cout << "\033[" << getConsoleRows()+1 << ";1H";
-                std::cout << "\033[2K\033[7m\033[0m" << "col: " << cursorPos.x << " | rig: " << cursorPos.y << " | " << commands.size();
-                std::cout << "\0338";
-                std::cout << std::flush;
-                
-                
+
                 break;
 
 

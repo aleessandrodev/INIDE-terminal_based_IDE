@@ -5,12 +5,13 @@
 #include "codeLine.h"
 #include "cursor.h"
 #include "codeLine.h"
+#include "console.h"
 
 void save(){
     
     if(fileName == "none"){
     
-        std::cout << "\nEnter file name: ";
+        printsl("\nEnter file name: ");
         std::cin >> fileName;
         
     }
@@ -18,7 +19,7 @@ void save(){
     std::ofstream file(fileName);
             
     if(!file.is_open()){
-        std::cout << "\n\033[31mError opening file\033[0m\n";
+        printsl("\n\033[31mError opening file\033[0m\n");
         return;
     }
     
@@ -26,7 +27,7 @@ void save(){
         file << commands[i] << "\n";
     }
     
-    std::cout << "\nFile saved successfully\n";
+    printsl("\nFile saved successfully\n");
     
 }
 
@@ -35,7 +36,7 @@ void openFile(std::string nameFile){
     std::ifstream file(nameFile);
     
     if(!file.is_open()){
-        std::cout << "\n\033[33mFile not found, it has been created\033[0m\n";
+        printsl("\n\033[33mFile not found, it has been created\033[0m\n");
         std::ofstream newfile(nameFile);
         std::ifstream file(nameFile);
 

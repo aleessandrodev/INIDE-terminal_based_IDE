@@ -79,6 +79,7 @@ void updateinIDE(){
         }else if(ch == 27){
             status = ideStatus::IDEcommands;
             clearScreen();
+            printConsole();
             
             
         }else if(ch == 224 || ch == 0){
@@ -173,6 +174,8 @@ void update_ideCommands(){
     if(ch == 13){
         std::transform(command.begin(), command.end(), command.begin(), [](unsigned char c){ return std::tolower(c); });
         
+        consoleLogMemorize("\033[94m" + command + "\033[0m");
+        
         int e = _getch(); 
         if(e == 27){
             command = "";
@@ -192,11 +195,11 @@ void update_ideCommands(){
             writeIDE();
             
         }else if(command == "c"){
-            std::cout << "\noutput file name: ";
+            printsl("\noutput file name: ");
             
                 
             
-            std::cin >> outputName;
+            scansl(outputName);
             
             //std::cout << "\n";
             save();
@@ -205,8 +208,8 @@ void update_ideCommands(){
             
         }else if(command == "cr"){
             
-            std::cout << "\noutput file name: ";
-            std::cin >> outputName;
+            printsl("\noutput file name: ");
+            scansl(outputName);
             
             
             //std::cout << "\n";
@@ -231,9 +234,9 @@ void update_ideCommands(){
             run(outputName);
     
         }else if(command == "r"){
-            std::cout << "\nfile name: ";
+            printsl("\nfile name: ");
             std::string n;
-            std::cin >> n;
+            scansl(n);
 
             //std::cout << "\n";
             run(n);
@@ -243,14 +246,14 @@ void update_ideCommands(){
             run(fileName);
         
         }else if(command == "cf"){
-            std::cout << "\nfile name (including extension): ";
+            printsl("\nfile name (including extension): ");
             std::string n;
-            std::cin >> n;
+            scansl(n);
             std::ofstream newfile(n);
          
         }else if(command == "of"){
-            std::cout << "\nfile name (including extension): ";
-            std::cin >> fileName;
+            printsl("\nfile name (including extension): ");
+            scansl(fileName);
             
             openFile(fileName);
             
@@ -259,49 +262,49 @@ void update_ideCommands(){
             writeIDE();
         
         }else if(command == "sfe"){
-            std::cout << "\nextension to search: ";
+            printsl("\nextension to search: ");
             std::string e;
-            std::cin >> e;
+            scansl(e);
             
             std::string c = "dir /b *." + e;
             
             system(c.c_str());
                      
         }else if(command == "sfn"){
-            std::cout << "\nname to search: ";
+            printsl("\nname to search: ");
             std::string n;
-            std::cin >> n;
+            scansl(n);
             
             std::string c = "dir /b " + n + ".*";
             
             system(c.c_str());
            
         }else if(command == "el"){
-            std::cout << "\n";
+            printsl("\n");
             system("echo %ERRORLEVEL%");
           
         }else if(command == "hlp"){
-            std::cout << "\n:q    ->  QUIT";
-            std::cout << "\n:s    ->  SAVE";
-            std::cout << "\n:b    ->  BACK";
-            std::cout << "\n:c    ->  COMPILE";
-            std::cout << "\n:r    ->  RUN";
-            std::cout << "\n:cr   ->  COMPILE AND RUN";
-            std::cout << "\n:ac   ->  AUTO COMPILE";
-            std::cout << "\n:acr  ->  AUTO COMPILE AND RUN";
-            std::cout << "\n:el   ->  ERROR LEVEL";
-            std::cout << "\n:sfe  ->  SEARCH FILE BY EXTENSION";
-            std::cout << "\n:sfn  ->  SEARCH FILE BY NAME";
-            std::cout << "\n:cf   ->  CREATE FILE";
-            std::cout << "\n:of   ->  OPEN FILE";
+            printsl("\n:q    ->  QUIT");
+            printsl("\n:s    ->  SAVE");
+            printsl("\n:b    ->  BACK");
+            printsl("\n:c    ->  COMPILE");
+            printsl("\n:r    ->  RUN");
+            printsl("\n:cr   ->  COMPILE AND RUN");
+            printsl("\n:ac   ->  AUTO COMPILE");
+            printsl("\n:acr  ->  AUTO COMPILE AND RUN");
+            printsl("\n:el   ->  ERROR LEVEL");
+            printsl("\n:sfe  ->  SEARCH FILE BY EXTENSION");
+            printsl("\n:sfn  ->  SEARCH FILE BY NAME");
+            printsl("\n:cf   ->  CREATE FILE");
+            printsl("\n:of   ->  OPEN FILE");
        
         }else{
             
-            std::cout << "\n";
+            printsl("\n");
             
             if(consoleCommand(command)){
-                std::cout << "\033[31m\nUnknown command.\033[0m\n";
-                std::cout << "Type 'hlp' for help.";
+                printsl("\033[31m\nUnknown command.\033[0m\n");
+                printsl("Type 'hlp' for help.");
             }
 
         }
@@ -309,7 +312,7 @@ void update_ideCommands(){
         command = "";
         
         functionCursorY = getCursorPosition().y + 1; 
-        
+        consoleLogMemorize("\n");
     }else if(ch == 27){
         
         status = ideStatus::inIDE;

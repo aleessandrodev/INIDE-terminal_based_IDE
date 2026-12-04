@@ -6,8 +6,10 @@
 #include "codeLine.h"
 #include "language.h"
 #include <cstdio>
+#include <filesystem>
 #include "error.h"
 #include "platform.h"
+#include "console.h"
 
 void compile(std::string nameFile, std::string o){
     
@@ -15,8 +17,8 @@ void compile(std::string nameFile, std::string o){
     
     if(obtainExtansion(nameFile) != "cpp"){
         
-        std::cout << "\033[31mWARNING\033[0m: the following file has extension '." + obtainExtansion(nameFile) + "' (" + extensionFile.at(obtainExtansion(nameFile)) + ")\n";
-        std::cout << "Do you want to compile it anyway? [Y/N] ";
+        printsl("\033[31mWARNING\033[0m: the following file has extension '." + obtainExtansion(nameFile) + "' (" + extensionFile.at(obtainExtansion(nameFile)) + ")\n");
+        printsl("Do you want to compile it anyway? [Y/N] ");
         
         while(true){
             char a;
@@ -44,29 +46,39 @@ void compile(std::string nameFile, std::string o){
 
     setOutput(oCommand + " 2>&1", "r");
     checkError();
-    system(oCommand.c_str());
+    consoleCommand(oCommand);
 }
 
 void run(std::string o){
+    
+    if(!std::filesystem::exists(o)) return;
+    
     std::string extension = obtainExtansion(o);
+    
+    
     std::string oCommand = o;
+    std::string linuxPrefix = "./";
+    
+    
+    if(!std::filesystem::exists(linuxPrefix + removeExtension(o))) return;
+    if(!onPlatformLinux) linuxPrefix = "";
     
     if(extension == "none"){
-        oCommand = o;
+        oCommand = linuxPrefix + o;
     }else if(extension == "py"){
-        oCommand = "python " + o;
+        oCommand = "python " + linuxPrefix + o;
+        setOutput(oCommand + " 2>&1", "r");
+        checkError();
     }else if(extension == "java"){
-        oCommand = "javac " + o + "&& java " + removeExtension(o);
+        oCommand = "javac " + linuxPrefix + o + " && java " + removeExtension(o);
+        setOutput(oCommand + " 2>&1", "r");
+        checkError();
     }else{
-        oCommand = removeExtension(o);
+        
+        oCommand = linuxPrefix + removeExtension(o);
     }
-    
 
-    setOutput(oCommand + " 2>&1", "r");
-    checkError();
-
-    if(onPlatformLinux) system(("./" + oCommand).c_str());
-    else system(oCommand.c_str());
+    consoleCommand(oCommand);
 }
 
 

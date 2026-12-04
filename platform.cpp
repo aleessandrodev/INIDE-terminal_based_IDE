@@ -34,7 +34,7 @@ void platformInit(){
 
 
 void clearScreen(){
-    std::cout << "\033[2J\033[H" << std::flush;
+    std::cout << "\033[2J\033[3J\033[H" << std::flush;
 }
 
 
